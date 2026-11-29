@@ -21,7 +21,7 @@ A 24 hour digital alarm clock with a settable time and alarm, written in VHDL fo
 
 ## System Architecture
 
-![Quartus RTL Viewer schematic of the top level AlarmClock entity](docs/images/readme/toplevel_rtl.png)
+![Quartus RTL Viewer schematic of the top level AlarmClock entity](docs/images/toplevel_rtl.png)
 
 *Top level design as synthesized, captured from the Quartus RTL Viewer.*
 
@@ -76,10 +76,10 @@ An alarm needs to store a time and let the user edit it, which our `RunningClock
 The board already debounces its push buttons, but a single press still lasts for millions of cycles at 50 MHz and would count over and over. `PulseGenerate` passes the signal through two flip-flops and compares their outputs to detect the moment of the press, giving a pulse exactly one cycle wide.
 
 <p align="center">
-  <img src="docs/images/readme/pulsegen_rtl.png" width="600" alt="RTL schematic of PulseGenerate with two flip-flops and an AND gate">
+  <img src="docs/images/pulsegen_rtl.png" width="600" alt="RTL schematic of PulseGenerate with two flip-flops and an AND gate">
 </p>
 
-![ModelSim waveform where two long button presses each produce a single cycle pulse](docs/images/readme/pulsegen_wave.png)
+![ModelSim waveform where two long button presses each produce a single cycle pulse](docs/images/pulsegen_wave.png)
 
 *Signals from top to bottom are clock, reset, button (active low) and pulse. Each long press produces one short pulse.*
 
@@ -103,7 +103,7 @@ While editing, a second state machine in `SetTime` cycles through seconds, minut
 
 We simulated modules in ModelSim as we built upward, so that problems could be found in small blocks before integration. The system was then tested on the FPGA.
 
-![ModelSim waveform of the hour counter rolling over from 23 to 00](docs/images/readme/hour_rollover_wave.png)
+![ModelSim waveform of the hour counter rolling over from 23 to 00](docs/images/hour_rollover_wave.png)
 
 *The 24 hour counter rolling over from 23 to 00. The bottom two rows are the ones and tens digits in binary.*
 
